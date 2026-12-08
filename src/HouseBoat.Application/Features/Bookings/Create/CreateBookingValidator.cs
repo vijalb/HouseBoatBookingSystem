@@ -23,8 +23,7 @@ public class CreateBookingValidator: AbstractValidator<CreateBookingCommand>
             .WithMessage("Check-in date cannot be in the past.");
 
         RuleFor(x => x.CheckOutDate)
-    .Must((model, checkOutDate) =>
-        checkOutDate.Date > model.CheckInDate.Date)
+    .GreaterThan(x => x.CheckInDate)
     .WithMessage("Check-out date must be after check-in date.");
 
         RuleFor(x => x)

@@ -22,7 +22,11 @@ public class ConfirmBookingHandler
             .FirstOrDefaultAsync(
                 x => x.Id == command.BookingId,
                 cancellationToken);
-
+        if (booking.Status != BookingStatus.Pending)
+        {
+            throw new InvalidOperationException(
+                $"A booking with status {booking.Status} cannot be confirmed.");
+        }
         if (booking is null)
         {
             throw new KeyNotFoundException("Booking not found.");

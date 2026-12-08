@@ -27,7 +27,8 @@ public class CreateBookingHandler
     CancellationToken cancellationToken)
     {
         var userId = _userContext.UserId;
-
+        if (userId == Guid.Empty)
+            throw new UnauthorizedAccessException("User is not authenticated.");
         var checkInDate = command.CheckInDate.Date;
         var checkOutDate = command.CheckOutDate.Date;
 

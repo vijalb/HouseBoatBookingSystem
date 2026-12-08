@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+    <File Path="Dockerfile" />
+    <File Path="dockerignore" />
+    <File Path="env" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/HouseBoat.API/HouseBoat.API.csproj" />
     <Project Path="src/HouseBoat.Application/HouseBoat.Application.csproj">
