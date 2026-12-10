@@ -1,0 +1,30 @@
+
+name: HouseBoat CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore tests/HouseBoat.API.Tests/HouseBoat.API.Tests.csproj
+
+      - name: Build application
+        run: dotnet build tests/HouseBoat.API.Tests/HouseBoat.API.Tests.csproj --configuration Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test tests/HouseBoat.API.Tests/HouseBoat.API.Tests.csproj --configuration Release --no-build
