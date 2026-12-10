@@ -47,4 +47,6 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/vijalb/houseboatbookingsystem:latest
+          tags: |
+            ghcr.io/vijalb/houseboatbookingsystem:latest
+            ghcr.io/vijalb/houseboatbookingsystem:${{ github.sha }}
